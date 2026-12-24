@@ -25,11 +25,13 @@ if result.get("status") != 200:
     raise ValueError("Could not retrieve CodeChef activity")
 
 # 3. Read daily submission records
+data = result.get("data", {})
+
 records = (
-    result.get("heatMap")
+    data.get("dailyContributions")
+    or result.get("heatMap")
     or result.get("dailyContributions")
     or result.get("heatmap")
-    or result.get("data", {}).get("data")
     or []
 )
 
