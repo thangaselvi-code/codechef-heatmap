@@ -42,7 +42,11 @@ for item in records:
     count = int(item.get("count", item.get("value", 0)))
     activity[day] = count
 
-if not activity:
+print("Total records received:", len(records))
+print("Active dates found:", len(activity))
+print("First 10 records:", sorted(activity.items())[:10])
+print("Last 10 records:", sorted(activity.items())[-10:])
+print("Total submissions:", sum(activity.values()))
     raise ValueError("No daily activity records found")
 
 # 4. Create the calendar
