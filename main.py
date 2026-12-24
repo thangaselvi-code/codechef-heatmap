@@ -47,6 +47,8 @@ print("Active dates found:", len(activity))
 print("First 10 records:", sorted(activity.items())[:10])
 print("Last 10 records:", sorted(activity.items())[-10:])
 print("Total submissions:", sum(activity.values()))
+
+if not activity:
     raise ValueError("No daily activity records found")
 
 # 4. Create the calendar
