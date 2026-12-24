@@ -26,8 +26,10 @@ if result.get("status") != 200:
 
 # 3. Read daily submission records
 records = (
-    result.get("dailyContributions")
+    result.get("heatMap")
+    or result.get("dailyContributions")
     or result.get("heatmap")
+    or result.get("data", {}).get("data")
     or []
 )
 
